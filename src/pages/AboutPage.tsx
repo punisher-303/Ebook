@@ -40,24 +40,17 @@ export function AboutPage() {
             <div className="about-hero__body">
               <div className="hero__eyebrow">
                 <p className="eyebrow eyebrow--accent">The author</p>
-                <span className="tag tag--gold">Sample biography</span>
               </div>
               <h1 className="h1 about-hero__name">{author.name}</h1>
               <p className="about-hero__standfirst">{author.standfirst}</p>
 
               <dl className="about-hero__facts">
-                <div className="about-hero__fact">
-                  <dt>Born</dt>
-                  <dd>{author.born}</dd>
-                </div>
-                <div className="about-hero__fact">
-                  <dt>Lives</dt>
-                  <dd>{author.location} (sample)</dd>
-                </div>
-                <div className="about-hero__fact">
-                  <dt>Languages</dt>
-                  <dd>{author.languages}</dd>
-                </div>
+                {author.facts.map((fact) => (
+                  <div key={fact.label} className="about-hero__fact">
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
               </dl>
 
               <div className="actions" style={{ marginTop: '1.9rem' }}>
@@ -72,10 +65,9 @@ export function AboutPage() {
           </div>
 
           <p className="about-note">
-            <strong>Sample copy</strong>
-            The biography, chronology and press details on this page are placeholders written to show
-            the layout. They will be replaced with the author’s own account, dates and photographs
-            before the site is published.
+            <strong>Note</strong>
+            The biography on this page was given by the author. The portrait, books and covers shown
+            on the site are still sample material, and will be replaced before publication.
           </p>
         </div>
       </section>
@@ -90,7 +82,7 @@ export function AboutPage() {
               </h2>
             </div>
             <p className="body-copy body-copy--small" style={{ maxWidth: '32ch' }}>
-              A short account, with dates and places still to be confirmed by the author.
+              A short account in the author’s own words.
             </p>
           </div>
 
@@ -104,7 +96,7 @@ export function AboutPage() {
 
           <figure className="about-quote">
             <blockquote>“{author.note}”</blockquote>
-            <figcaption>Note on this sample site</figcaption>
+            <figcaption>A note on this edition</figcaption>
           </figure>
         </div>
       </section>
@@ -112,9 +104,9 @@ export function AboutPage() {
       <section className="band band--paper" id="journey" aria-labelledby="journey-title">
         <div className="container">
           <SectionHead
-            eyebrow="Chronology"
-            title="A life in dates"
-            lede="The dates below are sample copy. The author’s own chronology will replace them, and no date has been invented for the forthcoming book."
+            eyebrow="At a glance"
+            title="Published, forthcoming and more"
+            lede="A short record, taken from the biography the author supplied."
             id="journey-title"
           />
 
@@ -152,8 +144,8 @@ export function AboutPage() {
         <div className="container">
           <SectionHead
             eyebrow="Press"
-            title="Recognition &amp; interviews"
-            lede="This section is reserved. Awards, fellowships and selected interviews will be listed only once the author has confirmed them."
+            title="Press &amp; journalism"
+            lede="Newspapers and magazines the author writes for as a freelance journalist."
             id="recognition-title"
           />
 
@@ -173,7 +165,7 @@ export function AboutPage() {
           <SectionHead
             eyebrow="Publications"
             title="The books"
-            lede="Four titles, published between 2003 and 2025. Every record on this site is a sample prepared for review."
+            lede="The four titles on this site are sample books, used to show how the library and the reader will work."
             action={{ label: 'The library', to: '/books' }}
             id="works-title"
           />
@@ -214,8 +206,7 @@ export function AboutPage() {
               <p className="eyebrow eyebrow--bare">General correspondence</p>
               <h3 className="h3">Letters are welcome</h3>
               <p>
-                The author reads every letter, though replies can take some time. This address is a
-                placeholder and will be confirmed before publication.
+                This address is a placeholder and will be confirmed before publication.
               </p>
               <a className="contact__email" href={`mailto:${author.email}`}>
                 {author.email}

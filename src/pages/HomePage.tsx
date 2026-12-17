@@ -142,7 +142,7 @@ export function HomePage() {
             </div>
             <p className="intro__signature">
               {author.name}
-              <span>Sample introduction · Santa Fe</span>
+              <span>A note on this edition</span>
             </p>
             <div className="intro__link">
               <Link to="/about" className="link-arrow">

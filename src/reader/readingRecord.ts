@@ -4,7 +4,7 @@ export type ReadingRecord = {
   updatedAt: number;
 };
 
-const PREFIX = 'julian-reyes:reading:';
+const PREFIX = 'baby-kattackal:reading:';
 
 function keyFor(bookId: string) {
   return `${PREFIX}${bookId}`;

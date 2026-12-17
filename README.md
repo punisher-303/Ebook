@@ -1,275 +1,298 @@
-# Julian Reyes — author website
+# Baby Kattackal — author website
 
-A small website for a novelist and essayist. It shows four books, a page about
-the author, and a built-in reader that opens each book as a PDF.
+This is the website for the author Baby Kattackal. It has a home page, a
+library of books, an about page, and a reader that opens each book as a PDF.
 
-The name, books, covers, biography and PDFs are sample content. They are here
-so you can see the design and test the reader. Replace them with the real
-material when it arrives.
+The author's name and biography are real. The four books, their covers, the
+portrait and the PDFs are still sample content. Replace them before the site
+goes public.
 
-The site is built with React and TypeScript, bundled by Vite. You do not need
-to know React to run it or to edit the text.
+The site is made with React, TypeScript and Vite. You do not need to know
+React to run it or to change the text.
 
----
-
-## 1. Run it on your computer
+## 1. Run the site on your computer
 
 You need two things:
 
-- **Node.js** version 20 or newer. Download it from https://nodejs.org and
-  install it with the default options. It includes `npm`.
-- A terminal. On Windows, open **Git Bash** or **PowerShell** in this folder.
+- **Node.js** version 20 or newer. Get it from https://nodejs.org and install
+  it with the default options. It also installs `npm`.
+- A terminal, opened in this folder.
 
-Then run:
+Then type these two commands:
 
 ```bash
-npm install     # downloads the packages, one time only
-npm run dev     # starts the local server
+npm install
+npm run dev
 ```
 
-Open the address the terminal prints, usually **http://127.0.0.1:5173/**.
-Leave the terminal running while you work. Edits to files appear in the browser
-straight away.
+`npm install` downloads the packages. You only do it once.
+`npm run dev` starts the site. Open the address it prints, usually
+**http://127.0.0.1:5173/**.
+
+Keep the terminal open while you work. When you save a file, the browser
+updates by itself. To stop the site, press `Ctrl+C` in the terminal.
+
+## 2. Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run dev` | Starts the local server at `127.0.0.1:5173`. |
-| `npm run build` | Type-checks the code and makes a production copy in `dist/`. |
-| `npm run preview` | Serves the built `dist/` folder so you can test the real build. |
+| `npm run dev` | Starts the site on your computer. |
+| `npm run build` | Checks the code and makes the finished site in `dist/`. |
+| `npm run preview` | Opens the built site from `dist/` so you can test it. |
 | `npm run generate:pdfs` | Rebuilds the four sample PDFs in `public/books/`. |
 
-The sample PDFs are already in the folder. Run `generate:pdfs` only if you
-change the file `scripts/generate-sample-pdfs.mjs`.
+You only need `generate:pdfs` if you edit `scripts/generate-sample-pdfs.mjs`.
 
----
-
-## 2. Pages in the site
+## 3. Pages
 
 | Address | Page | File |
 | --- | --- | --- |
-| `/` | Home: opening, featured book, note, shelf, new release, collections, quotations | `src/pages/HomePage.tsx` |
-| `/books` | The library: search, filter by collection, sort | `src/pages/LibraryPage.tsx` |
-| `/books/:slug` | One book: cover, description, details, read and download buttons | `src/pages/BookPage.tsx` |
-| `/about` | Author: portrait, biography, timeline, press, contact | `src/pages/AboutPage.tsx` |
-| `/read/:slug` | The reader, full screen | `src/pages/ReaderPage.tsx` |
-| anything else | "Page not found" | `src/pages/NotFoundPage.tsx` |
+| `/` | Home page | `src/pages/HomePage.tsx` |
+| `/books` | Library: search, filter and sort | `src/pages/LibraryPage.tsx` |
+| `/books/:slug` | One book's page | `src/pages/BookPage.tsx` |
+| `/about` | About the author | `src/pages/AboutPage.tsx` |
+| `/read/:slug` | The PDF reader | `src/pages/ReaderPage.tsx` |
+| anything else | Page not found | `src/pages/NotFoundPage.tsx` |
 
-The routes are listed in `src/App.tsx`. The reader page is loaded separately
-from the rest of the site so the first visit stays light.
+All addresses are listed in `src/App.tsx`.
 
----
+## 4. Folders and files
 
-## 3. Folder map
+This diagram shows how the site is put together.
 
 ```
-public/                 Files served as they are
-  books/                The four sample PDFs
-  images/               Hero photos, covers, portrait
-  favicon.svg           Small tab icon
-scripts/
-  generate-sample-pdfs.mjs   Makes the sample PDFs
+                        Browser address
+                (for example /books/the-glasshouse)
+                              |
+                              v
+                 +--------------------------+
+                 |        index.html        |
+                 |   the one HTML page      |
+                 +------------+-------------+
+                              |
+                              v
+                 +--------------------------+
+                 |      src/main.tsx        |
+                 |  loads fonts and styles  |
+                 +------------+-------------+
+                              |
+                              v
+                 +--------------------------+
+                 |       src/App.tsx        |
+                 |  picks the page to show  |
+                 +------------+-------------+
+                              |
+          +-------------------+-------------------+
+          |                   |                   |
+          v                   v                   v
+  +---------------+   +---------------+   +---------------+
+  |  SiteLayout   |   |   pages/      |   |  ReaderPage   |
+  | header + page |   | HomePage      |   | full-screen   |
+  |   + footer    |   | LibraryPage   |   | PDF reader    |
+  +-------+-------+   | BookPage      |   +-------+-------+
+          |           | AboutPage     |           |
+          |           +-------+-------+           |
+          |                   |                   |
+          +--------+----------+-------------+-----+
+                   |                        |
+                   v                        v
+        +---------------------+  +---------------------+
+        | components/         |  | data/               |
+        | header, footer,     |  | books.ts, author.ts |
+        | cover, hero image   |  | (all the text)      |
+        +---------------------+  +---------------------+
+                   |
+                   v
+        +---------------------+       +---------------------+
+        | styles/             |       | public/             |
+        | all the CSS         |       | images/ and books/  |
+        +---------------------+       +---------------------+
+```
+
+In short: the address picks a page in `App.tsx`. The page takes its text from
+`src/data/` and its look from `src/styles/`. Photos and PDFs come from
+`public/`.
+
+The same folders as a list:
+
+```
+public/               Files used as they are
+  books/              The PDF files
+  images/             Photos, covers and portrait
+scripts/              Helper scripts, such as the PDF maker
 src/
-  main.tsx              Starts the app, loads fonts and styles
-  App.tsx               List of pages and their addresses
-  components/           Small pieces used on many pages
-  pages/                One file per page
-  data/                 The books and the author (edit the text here)
-  lib/                  Small helper functions
-  reader/               The PDF reader
-  styles/               All CSS
-index.html              The single HTML page
+  main.tsx            Starts the app
+  App.tsx             Lists the pages and their addresses
+  components/         Reusable pieces: header, footer, book cover, hero image
+  pages/              One file for each page
+  data/               Text content: books and author
+  lib/                Small helpers
+  reader/             The PDF reader
+  styles/             All CSS files
+index.html            The single HTML page
 ```
 
----
+## 5. Where to change things
 
-## 4. Where to change things
+### Text
 
-### Text and books
+| What to change | File |
+| --- | --- |
+| Books: titles, descriptions, years, PDF and cover paths | `src/data/books.ts` |
+| Collections, quotations, the "next book" note | `src/data/books.ts` |
+| Author: name, biography, facts, press list, contact email | `src/data/author.ts` |
+| Menu links and footer text | `src/components/SiteHeader.tsx`, `src/components/SiteFooter.tsx` |
+| Text written inside a page | the page file in `src/pages/` |
+| Text in the browser tab | `src/lib/usePageTitle.ts` and `index.html` |
 
-| What | File | Notes |
-| --- | --- | --- |
-| Book titles, descriptions, details, PDF path, cover path | `src/data/books.ts` | Each book is one object in the `books` list. Add a new object to add a new book. |
-| Collections, quotations, the "forthcoming" note | `src/data/books.ts` | `collections`, `quotationSets`, `forthcoming`. |
-| Author name, biography, timeline, contact details | `src/data/author.ts` | One object called `author`. The portrait caption is in `portrait`. |
-| Menus and footer text | `src/components/SiteHeader.tsx`, `src/components/SiteFooter.tsx` | |
-| Text written directly on a page | the file in `src/pages/` | |
-| The text in the browser tab | `src/lib/usePageTitle.ts`, `index.html` | Change both if the site name changes. |
+Each book in `src/data/books.ts` has a `slug`. The slug is the last part of
+its web address. For example, the slug `the-glasshouse` opens the book page
+at `/books/the-glasshouse` and the reader at `/read/the-glasshouse`. Use
+lowercase letters and hyphens, and do not reuse a slug.
 
-Each book in `books.ts` has a `slug`. The slug is the last part of its address:
-slug `the-glasshouse` opens at `/books/the-glasshouse` and reads at
-`/read/the-glasshouse`. Keep slugs lowercase, with hyphens, and never reuse
-one.
-
-`pageCount` should match the number of pages in the PDF. It is used in the
-details table before the reader opens the file.
+The `pageCount` value should match the number of pages in the PDF.
 
 ### Images and PDFs
 
-Put new files in `public/images/` or `public/books/`, then write the path
-starting with `/images/` or `/books/` (for example `/images/cover-glasshouse.jpg`).
+Put new files in `public/images/` or `public/books/`. Then write the path in
+the data file, starting with `/images/` or `/books/`, for example
+`/images/cover-glasshouse.jpg`.
 
-| File in `public/images/` | Used for |
+| Image in `public/images/` | Where it is used |
 | --- | --- |
-| `hero-books.jpg` | Home page opening background |
-| `study.webp` | Library page opening background, and the "new release" band |
-| `desk.jpg` | Author page opening background, and the desk photograph on the home page |
-| `portrait.jpg` | Portrait on the author page |
-| `cover-quiet-hours.jpg` | Cover of *The Quiet Hours*, and the book page background |
-| `cover-glasshouse.jpg` | Cover of *The Glasshouse*, and its book page background |
+| `hero-books.jpg` | Background of the home page opening |
+| `study.webp` | Background of the library opening |
+| `desk.jpg` | Background of the about page, and the desk photo on the home page |
+| `portrait.jpg` | Portrait on the home page and about page |
+| `cover-quiet-hours.jpg` | Cover and background of *The Quiet Hours* |
+| `cover-glasshouse.jpg` | Cover and background of *The Glasshouse* |
 | `cover-rivers.jpg` | Cover of *A Language of Rivers* |
 | `cover-letters.jpg` | Cover of *Letters from the Interior* |
 
-The sample PDFs are `public/books/the-quiet-hours.pdf`,
-`the-glasshouse.pdf`, `a-language-of-rivers.pdf` and
-`letters-from-the-interior.pdf`. To use a real book, replace the PDF, keep the
-same file name, and update `pageCount` in `books.ts`. Larger PDFs are best
-hosted on a separate file server with the address written in the `pdf` field.
+To use a real book, put its PDF in `public/books/`. Keep the same file name,
+or change the `pdf` path in `books.ts`. Then update `pageCount`.
 
 ### Colours and fonts
 
-Open `src/styles/tokens.css`. Every colour lives there as a named value, for
-example `--paper` (the cream background), `--ink` (body text) and `--burgundy`
-(links and accents). Change a value once and it changes everywhere.
+All colours are in `src/styles/tokens.css`. Each colour has a name, such as
+`--paper` for the cream background, `--ink` for the text and `--burgundy` for
+links. Change a value there and it changes on every page.
 
-Fonts are Fraunces for headings and Inter for body text. They are loaded in
-`src/main.tsx` from packages, so the site does not call another website for
-them.
+The fonts are Fraunces for headings and Inter for body text. They are
+installed with the project, so the site does not load them from another
+website.
 
----
+## 6. Where the code is
 
-## 5. Where the functions are
+You do not need this part to change the text. Use it when you want to find
+the code behind something you see on the site.
 
-You do not need this list to edit text. Use it when you want to find the code
-behind a behaviour.
-
-### Starting point and routing
+### Main files
 
 | File | Function | What it does |
 | --- | --- | --- |
-| `src/main.tsx` | (no named function) | Loads fonts and CSS, then mounts `App` into the `#root` element in `index.html`. |
-| `src/App.tsx` | `App` | Declares every address. Wraps normal pages in `SiteLayout`; loads the reader on demand. |
+| `src/main.tsx` | — | Loads the fonts and styles, then starts the app. |
+| `src/App.tsx` | `App` | Sets every address and picks the page for it. |
 
-### Shared components (`src/components/`)
+### Shared parts (`src/components/`)
 
 | File | Function | What it does |
 | --- | --- | --- |
-| `SiteLayout.tsx` | `SiteLayout` | Puts the header, the page and the footer in order. Adds the "Skip to content" link. |
-| `SiteHeader.tsx` | `SiteHeader` | Top bar, navigation links and mobile menu. |
-| `SiteFooter.tsx` | `SiteFooter` | Footer links and the sample-content note. |
-| `ScrollManager.tsx` | `ScrollManager` | Scrolls to the top on a new page, or to the section named after `#` in the address. |
-| `Reveal.tsx` | `Reveal` | Fades a block in when it scrolls into view. Turns off for visitors who ask for less motion. |
-| `SectionHead.tsx` | `SectionHead` | The small label, heading and lede above a page section. |
-| `BookCard.tsx` | `BookCard` | One book in the catalogue grid. |
-| `BookCover.tsx` | `BookCover` | Draws a cover from the image, title and author name. |
-| `HeroWash.tsx` | `HeroWash` | The blurred photograph behind a page opening. Takes one prop, `src`, the image path. |
-| `Icons.tsx` | `ArrowRightIcon`, `SearchIcon`, `DownloadIcon`, `BookmarkIcon`, and others | Small inline SVG icons. |
+| `SiteLayout.tsx` | `SiteLayout` | Puts the header, page and footer together. |
+| `SiteHeader.tsx` | `SiteHeader` | Top bar, menu links and the mobile menu. |
+| `SiteFooter.tsx` | `SiteFooter` | Footer links and notes. |
+| `HeroWash.tsx` | `HeroWash` | The blurred photo behind a page opening. |
+| `BookCard.tsx`, `BookCover.tsx` | `BookCard`, `BookCover` | One book in the library, and a book cover. |
+| `SectionHead.tsx` | `SectionHead` | The small label, heading and short text above a section. |
+| `Reveal.tsx` | `Reveal` | Fades a block in as you scroll to it. |
+| `ScrollManager.tsx` | `ScrollManager` | Scrolls to the top of a new page, or to the part after `#`. |
+| `Icons.tsx` | icon functions | Small arrow, search, download and bookmark icons. |
 
 ### Pages (`src/pages/`)
 
 | File | Function | What it does |
 | --- | --- | --- |
-| `HomePage.tsx` | `HomePage` | Builds the home page from the data files. |
-| `LibraryPage.tsx` | `LibraryPage` | Search, collection filter and sort. Keeps search and filter in the address bar so a filtered view can be shared. |
-| `BookPage.tsx` | `BookPage` | Looks up one book by slug, shows its details, links to the reader and the PDF download, and lists related books. |
-| `AboutPage.tsx` | `AboutPage` | Portrait, biography, timeline, press list and the contact section. |
-| `NotFoundPage.tsx` | `NotFoundPage` | The "page not found" screen. Also used inside the site layout. |
-| `ReaderPage.tsx` | `ReaderPage` | Runs the reader: opens the PDF, keeps the current page, zoom and bookmark, handles keys and full screen, saves the place. |
+| `HomePage.tsx` | `HomePage` | Builds the home page. |
+| `LibraryPage.tsx` | `LibraryPage` | Search, filter and sort the books. The choice is kept in the address bar. |
+| `BookPage.tsx` | `BookPage` | Shows one book and links to its reader and PDF. |
+| `AboutPage.tsx` | `AboutPage` | Shows the biography, facts, press list and contact section. |
+| `ReaderPage.tsx` | `ReaderPage` | Runs the reader: opens the PDF, keeps your page, zoom and bookmark. |
+| `NotFoundPage.tsx` | `NotFoundPage` | The "page not found" page. |
 
 ### Data and helpers
 
-| File | Function or value | What it does |
+| File | Name | What it does |
 | --- | --- | --- |
-| `src/data/books.ts` | `books`, `collections`, `quotationSets`, `forthcoming` | The content lists. |
-| `src/data/books.ts` | `getBook(slug)` | Finds one book by slug. |
-| `src/data/books.ts` | `relatedBooks(book, limit)` | Picks books for the "related" row, same collection first. |
-| `src/data/books.ts` | `collectionCount(collection)` | Number of books in a collection. |
+| `src/data/books.ts` | `books`, `collections`, `quotationSets`, `forthcoming` | All book text and lists. |
+| `src/data/books.ts` | `getBook(slug)` | Finds one book by its slug. |
 | `src/data/author.ts` | `author`, `portrait` | Author text and portrait details. |
-| `src/lib/usePageTitle.ts` | `usePageTitle(title)` | Sets the browser tab title for the current page. |
+| `src/lib/usePageTitle.ts` | `usePageTitle(title)` | Sets the title in the browser tab. |
 
 ### The reader (`src/reader/`)
 
 | File | Function | What it does |
 | --- | --- | --- |
-| `pdf.ts` | `openPdfDocument(url)` | Opens a PDF with pdf.js. |
-| `pdf.ts` | `readPageAspect(doc)` | Reads the width and height of the first page. |
-| `pdf.ts` | `loadPageCanvas(doc, page, width)` | Draws one page at a set width. Keeps the last 28 pages in memory. |
-| `pdf.ts` | `prefetchPages(doc, pages, width)` | Draws the next and previous pages early so turning feels quick. |
-| `pdf.ts` | `readOutline(doc)` | Reads the PDF's own table of contents, if it has one. |
-| `readingRecord.ts` | `readRecord(bookId)` | Reads the saved place from the browser. |
-| `readingRecord.ts` | `writeRecord(bookId, record)` | Saves the place and bookmark. |
-| `readingRecord.ts` | `hasRecord(bookId)` | Says whether the book has been opened before. |
-| `FlipReader.tsx` | `FlipReader` | The book itself: single page or two-page spread, page-turn motion, swipe and drag. |
-| `PdfPageCanvas.tsx` | `PdfPageCanvas` | One page drawn on screen, with a blank sheet while it loads. |
-| `ReadingToolbar.tsx` | `ReadingToolbar` | Top bar of the reader: page number, zoom, bookmark, contents, full screen. |
-| `ContentsDrawer.tsx` | `ContentsDrawer` | Slide-out list of contents with page thumbnails. |
+| `pdf.ts` | `openPdfDocument`, `loadPageCanvas`, `prefetchPages` | Opens the PDF and draws its pages on screen. |
+| `FlipReader.tsx` | `FlipReader` | The book view: one page or two pages, page turn, swipe. |
+| `ReadingToolbar.tsx` | `ReadingToolbar` | The reader's top bar: page number, zoom, bookmark, contents. |
+| `ContentsDrawer.tsx` | `ContentsDrawer` | The slide-out contents list with page thumbnails. |
+| `PdfPageCanvas.tsx` | `PdfPageCanvas` | Draws one page and shows a blank sheet while it loads. |
+| `readingRecord.ts` | `readRecord`, `writeRecord` | Saves and reads your place in the browser. |
 
-The saved place is kept in the browser under the key
-`julian-reyes:reading:<book id>`. It is not sent anywhere. Clearing the site
-data in the browser resets it.
+Your reading place is stored only in your own browser, under the name
+`baby-kattackal:reading:<book id>`. It is not sent anywhere.
 
-### Reader keys
+Reader keys: `→` or `Page Down` for the next page, `←` or `Page Up` for the
+page before, `+` and `-` to zoom, `B` for a bookmark, `F` for full screen,
+and `Esc` to close the contents list or leave full screen.
 
-| Key | Action |
-| --- | --- |
-| `→` or `Page Down` | Next page |
-| `←` or `Page Up` | Previous page |
-| `+` / `-` | Zoom in / out |
-| `B` | Add or remove a bookmark |
-| `F` | Enter or leave full screen |
-| `Esc` | Close the contents list, or leave full screen |
+## 7. Styles
 
----
+All CSS files are in `src/styles/` and are loaded in this order:
 
-## 6. Styles
+1. `tokens.css` — colours, sizes, spacing.
+2. `base.css` — basic elements, buttons and links.
+3. `layout.css` — header, mobile menu and footer.
+4. `books.css` — covers, cards, library and book pages.
+5. `pages.css` — page openings and home page sections.
+6. `reader.css` — the reader.
 
-All CSS is in `src/styles/` and is loaded in this order by `src/main.tsx`:
+The blurred hero backgrounds come from `HeroWash`. The photo is blurred in
+CSS, with a soft cream layer on top so the text stays easy to read. To change
+the strength, edit `.hero-wash__image` and `.hero-wash__glass` near the top of
+`pages.css`.
 
-1. `tokens.css` — colours, font sizes, spacing, shadows.
-2. `base.css` — reset, basic elements, buttons, links, shared helpers.
-3. `layout.css` — header, mobile menu, footer.
-4. `books.css` — covers, cards, library, book detail.
-5. `pages.css` — page openings (including the blurred hero backgrounds) and each home page section.
-6. `reader.css` — the reader screen.
+## 8. Git and ignored files
 
-The hero backgrounds are made by `HeroWash`: the photo is blurred in CSS and a
-soft cream layer sits over it so text stays readable. For home, library and the
-author page, the text sits on a frosted plate. To tune the look, edit the
-`.hero-wash__image` (blur strength) and `.hero-wash__glass` (cream layer) rules
-near the top of `pages.css`. The book pages use their own cover with the same
-component, set in `.book-hero` rules just below.
+This folder is a Git repository, and the main branch is called `main`.
+`.gitignore` lists files Git should skip:
 
----
-
-## 7. Files kept out of Git
-
-The file `.gitignore` tells Git which files to skip. They are:
-
-- `node_modules/` and `dist/` — downloaded packages and build output. Anyone
-  can recreate them with `npm install` and `npm run build`.
-- `*.log` — server logs.
+- `node_modules/` and `dist/` — packages and build output. Anyone can make
+  them again with `npm install` and `npm run build`.
+- `*.log` — log files.
 - `.env`, `.env.*`, `*.pem`, `*.key` — private settings and keys. Never commit
-  them. If the project needs public settings later, put them in `.env.example`
-  with empty values.
-- `.freebuff/` — Freebuff Desktop's project marker. It is personal to this
-  computer.
-- `.cloud-attachments/` — images pasted into chat.
+  them.
+- `.freebuff/` and `.cloud-attachments/` — folders made by desktop tools.
 - Editor and system files such as `.DS_Store` and `Thumbs.db`.
 
-If you start using Git, run `git init` once in this folder. Then `git status`
-shows only the files that belong to the site.
+To save and send your changes to GitHub:
 
----
+```bash
+git add .
+git commit -m "Describe what you changed"
+git push
+```
 
-## 8. Putting the site online
+## 9. Publishing the site
 
-Run `npm run build`. The folder `dist/` then holds the finished site: upload
-its contents to any static web host.
+Run `npm run build`. The folder `dist/` then holds the finished site. Upload
+what is inside `dist/` to any static web host.
 
-The site uses real paths such as `/books/the-glasshouse`, so the host must send
-unknown addresses to `index.html`. On Netlify this is a file called
-`_redirects` with the line `/* /index.html 200`. On Vercel it is a rewrite
-rule. Most hosts have a setting for "single page app" that does the same.
+The site uses real addresses such as `/books/the-glasshouse`. The host must
+send unknown addresses to `index.html`. On Netlify you do this with a file
+named `_redirects` that contains the line `/* /index.html 200`. On Vercel you
+add a rewrite rule. Many hosts have a setting for this; it is often called
+"single page app".
 
-Before publishing, replace the sample content: the names, the biography, the
-covers, the PDFs and the placeholder notes. Search the project for
-"placeholder" and "sample" to find every spot that needs a real value.
+Before you publish, replace the sample books, covers, portrait and PDFs.
+Search the files for "sample" and "placeholder" to find what is left.

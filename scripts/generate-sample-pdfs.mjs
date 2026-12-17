@@ -316,7 +316,7 @@ function titlePage(doc, book, font) {
   centered(page, book.subtitle, font.italic, 12, y, colors.muted);
   y -= 96;
 
-  centeredTracked(page, 'JULIAN REYES', font.roman, 11, 3.4, y, colors.ink);
+  centeredTracked(page, 'BABY KATTACKAL', font.roman, 11, 3.4, y, colors.ink);
   y -= 30;
   centeredTracked(page, 'Sample edition', font.roman, 7.2, 2.2, y, colors.soft);
 
@@ -464,7 +464,7 @@ function closingPage(doc, book, font) {
 async function buildBook(definition) {
   const doc = await PDFDocument.create();
   doc.setTitle(`${definition.title} — sample edition`);
-  doc.setAuthor('Julian Reyes (placeholder)');
+  doc.setAuthor('Baby Kattackal');
   doc.setSubject('Sample edition prepared for design review. All text is placeholder copy.');
   doc.setKeywords(['sample edition', 'placeholder', 'design prototype']);
   doc.setCreator('Author library prototype');

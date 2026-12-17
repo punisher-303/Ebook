@@ -9,9 +9,7 @@ export function SiteFooter() {
         <div className="footer__top">
           <div className="footer__ident">
             <p className="footer__wordmark">{author.name}</p>
-            <p className="footer__sub">
-              {author.role} · {author.location}
-            </p>
+            <p className="footer__sub">{author.role}</p>
           </div>
           <p className="footer__line">Four books, kept in one place, free to read.</p>
         </div>
@@ -20,8 +18,8 @@ export function SiteFooter() {
           <div className="footer__col footer__col--about">
             <p>{author.shortBio}</p>
             <p className="footer__placeholder">
-              Sample site. The name, books, covers and PDFs are placeholders prepared for review and
-              will be replaced with the author’s own material.
+              Sample edition. The books, covers and PDFs on this site are placeholders prepared for
+              review and will be replaced with the author’s own material.
             </p>
           </div>
 
@@ -46,10 +44,10 @@ export function SiteFooter() {
                 <Link to="/about">Biography</Link>
               </li>
               <li>
-                <Link to="/about#journey">Chronology</Link>
+                <Link to="/about#journey">At a glance</Link>
               </li>
               <li>
-                <Link to="/about#recognition">Press &amp; recognition</Link>
+                <Link to="/about#recognition">Press &amp; journalism</Link>
               </li>
               <li>
                 <Link to="/about#contact">Contact</Link>

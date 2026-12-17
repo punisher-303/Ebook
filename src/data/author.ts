@@ -1,65 +1,61 @@
 /**
- * Sample author record. The name, dates, places and biography below are
- * placeholders written to show the page; replace them with the author's own.
+ * Author record. The name and biography come from the author.
+ * The books, covers and PDFs on this site are still sample material.
  */
 
 export const author = {
-  name: 'Julian Reyes',
-  role: 'Novelist & essayist',
-  location: 'Santa Fe, New Mexico',
-  email: 'hello@julianreyes.example',
-  born: '1961 (sample detail)',
-  languages: 'English, Spanish',
+  name: 'Baby Kattackal',
+  role: 'Lawyer, novelist & journalist',
+  email: 'hello@babykattackal.example',
   standfirst:
-    'Novelist, essayist and poet. Four books, published between 2003 and 2025, collected here to be read online or downloaded.',
+    'Lawyer by profession and writer by choice. Author of three published novels, and a freelance journalist.',
   shortBio:
-    'Julian Reyes writes fiction, essays and poetry. The four books gathered on this site span three decades, and all of them can be read here, free, online or as PDFs.',
+    'Baby Kattackal is a lawyer by profession and a writer by choice. He is also a freelance journalist and has published three novels.',
   heroLede:
-    'Essays, a novel and poems, published between 2003 and 2025. Read them here, page by page, or download the PDFs and keep them.',
+    'Three published novels, two more in the publication stage, and journalism for The Woman’s Era, Alive and The New Indian Express. Read the books here, page by page, or download the PDFs.',
   introduction: [
-    'The books collected here were written over about twenty years. They are essays, a novel and two books of poems and prose, and they return to the same few subjects: the rooms we live in, the weather we remember, and the people who made those rooms possible.',
-    'They are gathered on this site so that they can be read easily — on a phone on a train, or at a desk with the light on. There is nothing to buy and no account to create. If you would rather keep a book, each one is available as a PDF.',
+    'The books shown on this site are a sample edition, made to show how the library and the reader will work. They will be replaced by the author’s own novels before the site is published.',
+    'Three of the author’s novels have been published: The Crusaders, The Guardians of Evil and The Divine Lust. Two more, The Mother of All Battles and The Echo of Lost Inheritance, are in the publication stage.',
   ],
   philosophy:
     'The books can be read online, page by page, with your place kept in the browser. They can also be downloaded as PDFs, free, and read elsewhere. The reader is designed to stay out of the way of the page.',
   biography: [
-    'Julian Reyes is a placeholder name for this design. Born in San Antonio, Texas, he studied literature in New York and worked for several years as a newspaper reporter before turning to books.',
-    'Letters from the Interior, a first collection of essays and short prose, appeared in 2003. The Glasshouse, a novel, followed in 2011, and A Language of Rivers, poems, in 2019. The Quiet Hours, essays, is the most recent book.',
-    'He lives outside Santa Fe. This page is sample copy, written to show how a biography, a chronology and a press record will be set; the author’s own account will replace it.',
+    'The author Baby Kattackal is a lawyer by profession and a writer by choice. He is also a freelance journalist who contributes to The Woman’s Era, Alive, published from New Delhi, and The New Indian Express, a leading Indian daily.',
+    'Three of his novels, The Crusaders, The Guardians of Evil and The Divine Lust, have been published. His two other novels, The Mother of All Battles and The Echo of Lost Inheritance, are in the publication stage.',
+    'The author is a singer, an oil painter of landscapes and a tennis player during his college days.',
+  ],
+  facts: [
+    { label: 'Profession', value: 'Lawyer and writer' },
+    { label: 'Also', value: 'Freelance journalist' },
+    { label: 'Writes for', value: 'The Woman’s Era, Alive · The New Indian Express' },
   ],
   timeline: [
     {
-      year: '1994',
-      title: 'A newspaper apprenticeship',
-      text: 'Moves to New York to write for an evening paper, learning to report and to file before midnight.',
+      year: 'Published',
+      title: 'Three novels',
+      text: 'The Crusaders, The Guardians of Evil and The Divine Lust have been published.',
     },
     {
-      year: '2003',
-      title: 'A first collection',
-      text: 'Letters from the Interior gathers a decade of essays and short prose.',
+      year: 'Forthcoming',
+      title: 'Two novels in the publication stage',
+      text: 'The Mother of All Battles and The Echo of Lost Inheritance are in the publication stage.',
     },
     {
-      year: '2011',
-      title: 'A first novel',
-      text: 'The Glasshouse is published.',
+      year: 'Journalism',
+      title: 'Freelance journalist',
+      text: 'Contributes to The Woman’s Era, Alive, published from New Delhi, and The New Indian Express, a leading Indian daily.',
     },
     {
-      year: '2019',
-      title: 'Poems',
-      text: 'A Language of Rivers appears. The following year he settles outside Santa Fe.',
-    },
-    {
-      year: '2025',
-      title: 'The Quiet Hours',
-      text: 'A fourth book: essays on rooms, weather and attention.',
+      year: 'Also',
+      title: 'Singer, painter and tennis player',
+      text: 'A singer and an oil painter of landscapes, and a tennis player during his college days.',
     },
   ],
   recognition: [
-    { label: 'Literary fellowship', detail: 'To be confirmed' },
-    { label: 'Book prize shortlist', detail: 'To be confirmed' },
-    { label: 'Selected press & interviews', detail: 'To be added' },
+    { label: 'The Woman’s Era, Alive', detail: 'Freelance contributor · New Delhi' },
+    { label: 'The New Indian Express', detail: 'Freelance contributor · Indian daily' },
   ],
-  note: 'This is a sample site, made to show how the books, the reader and the author’s pages will work together.',
+  note: 'The biography on this page was given by the author. The books, covers and PDFs on the site are sample material, to be replaced before publication.',
 } as const;
 
 export const portrait = {

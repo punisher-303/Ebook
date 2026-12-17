@@ -119,7 +119,7 @@ export function SiteHeader() {
             <a className="btn btn--solid" href={`mailto:${author.email}`}>
               Write to the author
             </a>
-            <p>Sample site · the name, books and covers are placeholders for review.</p>
+            <p>Sample edition · the books, covers and PDFs are placeholders for review.</p>
           </div>
         </div>
       ) : null}
