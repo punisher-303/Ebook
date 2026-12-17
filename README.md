@@ -275,13 +275,73 @@ This folder is a Git repository, and the main branch is called `main`.
 - `.freebuff/` and `.cloud-attachments/` — folders made by desktop tools.
 - Editor and system files such as `.DS_Store` and `Thumbs.db`.
 
-To save and send your changes to GitHub:
+### How to contribute: step by step
 
-```bash
-git add .
-git commit -m "Describe what you changed"
-git push
-```
+Follow these steps to send a change to the project on GitHub. You do not
+need special rights for this. You work on your own copy, then ask the owner
+to add it with a pull request.
+
+1. **Get the code.** On your computer, open a terminal in the folder where
+you want the project, then run:
+
+   ```bash
+   git clone https://github.com/punisher-303/Ebook.git
+   cd Ebook
+   ```
+
+   If you already have the folder, go inside it and run `git pull` first.
+
+2. **Install the packages** (once per computer):
+
+   ```bash
+   npm install
+   ```
+
+3. **Make a new branch.** Give it a short name for your change:
+
+   ```bash
+   git switch -c fix-typo-about-page
+   ```
+
+4. **Make your change.** Start the site with `npm run dev` and edit the
+   files. Save each file as you go.
+
+5. **Check that it still builds.** This must finish with no errors:
+
+   ```bash
+   npm run build
+   ```
+
+6. **Look at what you changed:**
+
+   ```bash
+   git status
+   git diff
+   ```
+
+7. **Save your change** with a short message that says what you did:
+
+   ```bash
+   git add .
+   git commit -m "Fix the spelling of a name on the about page"
+   ```
+
+8. **Send your branch to GitHub:**
+
+   ```bash
+   git push -u origin fix-typo-about-page
+   ```
+
+9. **Open a pull request.** Go to https://github.com/punisher-303/Ebook in
+   your browser. Click **Compare & pull request**, write one or two lines
+   about your change, and click **Create pull request**.
+
+10. **Wait for review.** The owner can read your change, ask a question, or
+    merge it into `main`.
+
+If you have write access and make a small change directly on `main`, run
+`git pull`, make the change, run `npm run build`, then `git add .`,
+`git commit -m "Your message"` and `git push`.
 
 ## 9. Publishing the site
 
