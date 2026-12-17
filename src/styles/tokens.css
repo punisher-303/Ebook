@@ -1,0 +1,55 @@
+/* Design tokens — warm paper, espresso ink, muted oxblood, olive. */
+
+:root {
+  /* Surfaces */
+  --paper: #f6f1e6;
+  --paper-warm: #f1e9da;
+  --paper-deep: #eadfcc;
+  --paper-plate: #f2e9d8;
+  --cream: #fcf8f0;
+  --espresso: #2b221c;
+  --espresso-soft: #352a23;
+
+  /* Ink */
+  --ink: #241f1b;
+  --ink-soft: #4b423a;
+  --ink-muted: #6e6355;
+  --ink-faint: #7a6e5f;
+
+  /* Accents */
+  --burgundy: #6c2f2a;
+  --burgundy-deep: #56241f;
+  --olive: #4a5240;
+  --forest: #364235;
+  --gold: #a2854f;
+  --gold-soft: #bda676;
+
+  /* Lines */
+  --line: rgba(36, 31, 27, 0.15);
+  --line-soft: rgba(36, 31, 27, 0.085);
+  --line-strong: rgba(36, 31, 27, 0.28);
+  --line-light: rgba(247, 242, 232, 0.18);
+
+  /* Type */
+  --serif: 'Fraunces Variable', 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --sans: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --mono: 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Menlo, monospace;
+
+  /* Rhythm */
+  --container: 1200px;
+  --gutter: clamp(1.25rem, 4.6vw, 4rem);
+  --section-y: clamp(4rem, 8vw, 7.5rem);
+  --radius: 1px;
+
+  /* Depth */
+  --shadow-book: 0 26px 46px -24px rgba(42, 33, 27, 0.5), 0 8px 16px -10px rgba(42, 33, 27, 0.22);
+  --shadow-soft: 0 18px 36px -26px rgba(42, 33, 27, 0.36);
+  --shadow-lift: 0 34px 60px -28px rgba(42, 33, 27, 0.55), 0 10px 20px -14px rgba(42, 33, 27, 0.26);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 0.72, 0.16, 1);
+  --ease-in-out: cubic-bezier(0.5, 0, 0.2, 1);
+  --dur: 0.5s;
+
+  color-scheme: light;
+}

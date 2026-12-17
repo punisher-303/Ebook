@@ -1,0 +1,31 @@
+# Packages and build output (recreated by npm install / npm run build)
+node_modules/
+dist/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+*.tmp
+*.local
+
+# Local settings and private keys. Never commit these.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Folders made by desktop tools, not part of the site
+.freebuff/
+.cloud-attachments/
+freebuff-sites-build/
+
+# Editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
